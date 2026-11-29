@@ -22,8 +22,10 @@ Folder structure of Backend
 
 restaurant-backend/
 ├── app/
-│   ├── main.py            # FastAPI app, routers yahan jurte hain
+│   ├── main.py # FastAPI app, routers yahan jurte hain
+|   |── __init__.py
 │   ├── core/
+|   |   |── __init__.py
 │   │   ├── config.py      # .env se settings padhna
 │   │   ├── database.py    # engine, session
 │   │   └── security.py    # password hash, JWT
@@ -31,11 +33,13 @@ restaurant-backend/
 │   ├── schemas.py         # Pydantic (request/response shapes)
 │   ├── dependencies.py    # get_db, get_current_staff
 │   ├── routers/
+|   |   |── __init__.py
 │   │   ├── menu.py
 │   │   ├── orders.py
 │   │   ├── auth.py
 │   │   └── kitchen.py
 │   └── services/
+|   ├── |── __init__.py
 │       └── order_service.py   # POST /orders ka asli logic
 ├── scripts/
 │   └── seed.py
