@@ -1,0 +1,51 @@
+# Environment & secrets (never commit credentials or API keys)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs & temporary files
+*.log
+*.tmp
+*.temp
+*.cache
+*.swp
+*.swo
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDEs & editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# Common dependencies & build outputs (trim to match your stack)
+node_modules/
+dist/
+build/
+out/
+target/
+__pycache__/
+*.py[cod]
+env/c
+.venv/
+venv/
+
+
+# Python Cache & Coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+
+# Docker & DB Volumes
+*.sqlite3
+pgdata/
