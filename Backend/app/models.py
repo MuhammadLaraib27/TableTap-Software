@@ -2,7 +2,7 @@
 
 from datetime import datetime
 from decimal import Decimal
-from sqlalchemy import String, Boolean, Integer, Numeric, DateTime, ForeignKey, func
+from sqlalchemy import String, Boolean, Integer, Numeric, DateTime, ForeignKey, func, CheckConstraint
 from sqlalchemy.orm import Mapped, relationship, mapped_column
 from app.core.database import Base
 
@@ -42,6 +42,10 @@ class OrderItem(Base):
 
     __tablename__ = "order_items"
 
+    __tablename__ = "order_items"
+    __table_args__ = (
+        CheckConstraint("quantity > 0", name="ck_order_items_quantity_positive"),
+        )
     id: Mapped[int] = mapped_column(primary_key = True)
     order_id: Mapped[int] = mapped_column(ForeignKey("orders.id", ondelete = "CASCADE"), index = True, nullable = False)
     menu_item_id: Mapped[int] = mapped_column(ForeignKey("menu_items.id", ondelete = "RESTRICT"), index = True, nullable = False)
@@ -49,7 +53,6 @@ class OrderItem(Base):
     price_at_order: Mapped[Decimal] = mapped_column(Numeric(10, 2), nullable = False)
     order: Mapped["Order"] = relationship("Order", back_populates = "items")
     menu_item: Mapped["MenuItem"] =relationship("MenuItem")
-
     
 class Order(Base):
     __tablename__ = "orders"
