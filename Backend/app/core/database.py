@@ -1,10 +1,10 @@
 # app/core/database.py
 
 from sqlalchemy import create_engine
-from sqlalchemy.orm import declarative_base, sessionmaker
+from sqlalchemy.orm import DeclarativeBase, sessionmaker
 from app.core.config import settings
 
-class Base(declarative_base):
+class Base(DeclarativeBase):
     pass
 
 engine = create_engine(url = settings.DATABASE_URL,pool_pre_ping = True)
