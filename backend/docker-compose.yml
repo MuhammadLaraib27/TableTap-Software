@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    env_file: .env              # every setting (DEBUG, TIMEZONE, limits, ...) reaches the container
+    environment:
+      MEDIA_DIR: /app/media
+    volumes:
+      - media:/app/media        # named volume: owned by the image's non-root user (a ./media bind mount is root-owned)
+    ports: ["8000:8000"]
+    restart: unless-stopped
+    extra_hosts: ["host.docker.internal:host-gateway"]
+
+volumes:
+  media:
