@@ -1,0 +1,71 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ---- Virtual envs ----
+.venv/
+venv/
+env/
+ENV/
+
+# ---- Env / secrets (CRITICAL) ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# ---- IDE / OS ----
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ---- Testing / coverage ----
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Uploaded media ----
+media/
+!media/.gitkeep
+
+# ---- Storage (old QR files) ----
+storage/
+!storage/.gitkeep
+
+# ---- Local DB / dumps ----
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.gz
+
+# ---- Logs ----
+*.log
+logs/
+
+# ---- Docker volumes ----
+pgdata/
+
+# ---- OS-level ----
+*.bak
+*.tmp
+~*
+
+# ---- Miscellaneous ----
+*.sh
